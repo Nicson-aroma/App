@@ -1,0 +1,33 @@
+{
+  "name": "firebase-crash-provider-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "functions",
+    "packages/*",
+    "scripts"
+  ],
+  "scripts": {
+    "dev": "npm --workspace apps/web run dev",
+    "dev:web": "npm --workspace apps/web run dev",
+    "emulators": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force .firebase-config | Out-Null; $env:XDG_CONFIG_HOME=(Resolve-Path .firebase-config).Path; $env:CI='true'; firebase emulators:start\"",
+    "build:web": "npm --workspace apps/web run build",
+    "lint:web": "npm --workspace apps/web run lint",
+    "build:functions": "npm --workspace functions run build",
+    "lint:functions": "npm --workspace functions run lint",
+    "build:shared": "npm --workspace packages/shared run build",
+    "build:scripts": "npm --workspace scripts run build",
+    "test:functions": "npm --workspace functions run test",
+    "test:functions:emulators": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force .firebase-config | Out-Null; $env:XDG_CONFIG_HOME=(Resolve-Path .firebase-config).Path; $env:CI='true'; firebase emulators:exec --only auth,firestore,database 'npm --workspace functions run test'\"",
+    "seed": "npm --workspace scripts run seed",
+    "seed:emulators": "npm --workspace scripts run seed:emulators",
+    "setup:admin": "npm --workspace scripts run setup:admin"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "firebase": "^12.12.1"
+  }
+}

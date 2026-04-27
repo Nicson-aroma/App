@@ -1,0 +1,12 @@
+process.env.FIREBASE_PROJECT_ID ??= "demo-firebase-project";
+process.env.FIRESTORE_EMULATOR_HOST ??= "127.0.0.1:8081";
+process.env.FIREBASE_DATABASE_EMULATOR_HOST ??= "127.0.0.1:9000";
+process.env.FIREBASE_AUTH_EMULATOR_HOST ??= "127.0.0.1:9099";
+process.env.FIREBASE_DATABASE_URL ??=
+  `http://${process.env.FIREBASE_DATABASE_EMULATOR_HOST}?ns=${process.env.FIREBASE_PROJECT_ID}`;
+process.env.PUBLIC_GAME_BASE_URL ??= "http://localhost:3000/game";
+process.env.DEFAULT_OPERATOR_HMAC_SECRET ??= "test-default-secret";
+process.env.ROUND_COUNTDOWN_MS ??= "1000";
+process.env.ROUND_SETTLEMENT_DELAY_MS ??= "100";
+process.env.NEXT_ROUND_DELAY_MS ??= "100";
+process.env.ROUND_ENGINE_LOCK_TTL_MS ??= "5000";

@@ -1,0 +1,35 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "activeRound": {
+      ".read": true,
+      ".write": false,
+      "$other": {
+        ".write": false
+      }
+    },
+    "roundPublicHistory": {
+      ".read": true,
+      "$roundId": {
+        ".write": false,
+        "$other": {
+          ".write": false
+        }
+      }
+    },
+    "connectedPlayers": {
+      ".read": false,
+      "$presenceId": {
+        ".write": false,
+        "balance": {
+          ".read": false,
+          ".write": false
+        },
+        "$other": {
+          ".write": false
+        }
+      }
+    }
+  }
+}

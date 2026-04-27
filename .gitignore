@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.firebase/
+.firebase-config/
+.vercel/
+dist/
+coverage/
+*.log
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+firebase-debug.log
+ui-debug.log

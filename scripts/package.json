@@ -1,0 +1,14 @@
+{
+  "name": "@app/scripts",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "seed": "npm run build && node dist/seed-emulators.js",
+    "seed:emulators": "node dist/seed-emulators.js",
+    "setup:admin": "npm run build && node dist/setup-admin.js",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}
